@@ -1,4 +1,10 @@
 public class Item {
+
+    static final String LEGENDARY = "LEGENDARY";
+    static final String COMMON = "COMMON";
+    static final String RARE = "RARE";
+    
+
     String name;
     String description;
     int value;
