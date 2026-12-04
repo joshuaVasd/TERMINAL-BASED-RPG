@@ -4,7 +4,7 @@ public class Main{
     static Scanner scan = new Scanner(System.in);
 
     public static void main(String[] args) {
-        
+        readInt("Enter number between 0-5: ", 0, 5);
     }
 
      static void titleScreen() {
@@ -40,13 +40,15 @@ public class Main{
         System.out.println();
     }
 
-    static int readInt(String prompt, int num){
+    static int readInt(String prompt, int min, int max){
         while(true){
-            System.out.println(prompt);
-            String input = scan.nextLine();
-            if(input.matches("//d{0,5}")){
-
+            System.out.print(prompt);
+            String input = scan.nextLine().trim();
+            if(input.matches("\\d{0,5}")){
+                int n = Integer.parseInt(input);    
+                if(n >= min && n <= max) return n;
             }
+            System.out.printf("Enter a number between: %d and %d%n",min,max);
         }
     }
     
