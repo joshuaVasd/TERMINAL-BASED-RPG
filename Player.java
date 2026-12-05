@@ -1,5 +1,11 @@
 import java.util.ArrayList;
 public class Player extends Entity{
+
+    static final String WARRIOR = "WARRIOR";
+    static final String MAGE = "MAGE";
+    static final String ROGUE = "ROGUE";
+
+
     int xp;
     int xpToNext;
     int gold;

@@ -3,7 +3,7 @@ public class Main{
 
     static Scanner scan = new Scanner(System.in);
     public static void main(String[] args) {
-        MainMenu();
+
     }
 
      static void MainMenu() {
@@ -17,8 +17,8 @@ public class Main{
         System.out.println("     [4] Quit                                  ");
         System.out.println("                                               ");
         System.out.print(" > ");
-        int choice = readInt("Enter Option: ", 1, 4);
-        switch (choice) {
+        int menuChoice = readInt("Enter Option: ", 1, 4);
+        switch (menuChoice) {
             case 1 -> {characterCreation();}
             case 2 -> {System.out.println("under construction");}
             case 3 -> {System.out.println("under construction");}
@@ -42,16 +42,28 @@ public class Main{
         System.out.println("               DEF:10   SPD:10");
         System.out.println("               Skill: Backstab (crit chance)");
         System.out.println();
-        int choice = readInt("Enter choice: ", 1, 3);
+        int characterChoice = readInt("Enter choice: ", 1, 3);
         
     }
 
+
+    static void Shop(Player player){
+        while(true){
+            System.out.println("========== BLACKSMITH: BRAN ==========");
+            System.out.println("Fire's hot, prices are fair. What'll it be?");
+            System.out.println();
+            System.out.printf("Your gold: %d%n",player.gold);
+            System.out.println("======================================");
+            String[] options = {"Buy", "Sell", "Leave"}; 
+            for(int i = 0; i < options.length; i++){
+                System.out.println("[ " + i + " ] " + options[i]);
+            }
+            int shopChoice = readInt("Enter choice: ", 1, 3 );
+        }
+    }
+
     
-
-
-
-
-    static int readInt(String prompt, int min, int max){
+     static int readInt(String prompt, int min, int max){
         while(true){
             System.out.print(prompt);
             String input = scan.nextLine().trim();
@@ -63,4 +75,6 @@ public class Main{
         }
     }
     
+
+
 }
