@@ -27,7 +27,10 @@ public class Main{
         }
     }
 
-     static void characterCreation() {
+
+
+
+    static void characterCreation() {
         System.out.println("=============== CHOOSE YOUR PATH ===============");
         System.out.println();
         System.out.println(" [1] WARRIOR   HP:50   ATK 12");
@@ -43,13 +46,39 @@ public class Main{
         System.out.println("               Skill: Backstab (crit chance)");
         System.out.println();
         int characterChoice = readInt("Enter choice: ", 1, 3);
+        String characterName = getText("Enter character name: ");
         switch (characterChoice) {
-           case 1 ->{
-
-           }
+           case 1 ->{Player newPlayer = new Player(CharacterClass.WARRIOR.getHp(), characterChoice, characterChoice, characterName, characterChoice, characterChoice, characterChoice, characterChoice, characterName, characterChoice, null, characterChoice, characterChoice, characterChoice, characterName)}
         }
         
     }
+
+    public enum CharacterClass{
+        WARRIOR(50,12,20,5,"Shield Bash"),
+        MAGE(25,20,5,6,"FireBall"),
+        ROGOUE(40,15,10,10,"Backstab");
+
+            private final int hp;
+            private final int atk;
+            private final int def;
+            private final int spd;
+            private final String skill;
+
+        CharacterClass(int hp, int atk, int def, int spd, String skill){
+            this.hp = hp;
+            this.atk = atk;
+            this.def = def;
+            this.spd = spd;
+            this.skill = skill;
+        }
+
+        public int getHp(){return hp;};
+        public int getAtk(){return atk;};
+        public int getDef(){return def;};
+        public int getSpd(){return spd;};
+        public String getSkill(){return skill;};
+    }
+
 
 
     static void Shop(Player player){
@@ -72,6 +101,16 @@ public class Main{
 
 
     //HELPER METHODS
+
+    static String getText(String prompt){
+        while (true) {
+            System.out.println(prompt);
+            String text = scan.nextLine();
+            if(!text.isEmpty()) return text;
+            System.out.println("Enter something");
+        }
+    }
+
      static int readInt(String prompt, int min, int max){
         while(true){
             System.out.print(prompt);
