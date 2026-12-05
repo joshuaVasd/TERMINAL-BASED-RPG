@@ -43,6 +43,11 @@ public class Main{
         System.out.println("               Skill: Backstab (crit chance)");
         System.out.println();
         int characterChoice = readInt("Enter choice: ", 1, 3);
+        switch (characterChoice) {
+           case 1 ->{
+
+           }
+        }
         
     }
 
@@ -63,6 +68,10 @@ public class Main{
     }
 
     
+
+
+
+    //HELPER METHODS
      static int readInt(String prompt, int min, int max){
         while(true){
             System.out.print(prompt);
