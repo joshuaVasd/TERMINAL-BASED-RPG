@@ -3,7 +3,7 @@ public class Main{
 
     static Scanner scan = new Scanner(System.in);
     public static void main(String[] args) {
-
+        Shop(10);
     }
 
      static void MainMenu() {
@@ -47,9 +47,7 @@ public class Main{
         System.out.println();
         int characterChoice = readInt("Enter choice: ", 1, 3);
         String characterName = getText("Enter character name: ");
-        switch (characterChoice) {
-           case 1 ->{Player newPlayer = new Player(CharacterClass.WARRIOR.getHp(), characterChoice, characterChoice, characterName, characterChoice, characterChoice, characterChoice, characterChoice, characterName, characterChoice, null, characterChoice, characterChoice, characterChoice, characterName)}
-        }
+       
         
     }
 
@@ -81,18 +79,24 @@ public class Main{
 
 
 
-    static void Shop(Player player){
+    static void Shop(int gold, String shopName){
         while(true){
             System.out.println("========== BLACKSMITH: BRAN ==========");
             System.out.println("Fire's hot, prices are fair. What'll it be?");
             System.out.println();
-            System.out.printf("Your gold: %d%n",player.gold);
+            System.out.printf("Your gold: %d%n",gold);
             System.out.println("======================================");
             String[] options = {"Buy", "Sell", "Leave"}; 
             for(int i = 0; i < options.length; i++){
-                System.out.println("[ " + i + " ] " + options[i]);
+                System.out.println("[" + (i+1) + "] " + options[i]);
             }
             int shopChoice = readInt("Enter choice: ", 1, 3 );
+            switch (shopChoice) {
+                case 1->{
+                    System.out.println("========== BUY ==========");
+                    System.out.println();
+                }
+            }
         }
     }
 
