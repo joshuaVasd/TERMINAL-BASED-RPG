@@ -3,7 +3,7 @@ public class Main{
 
     static Scanner scan = new Scanner(System.in);
     public static void main(String[] args) {
-        Shop(10);
+
     }
 
      static void MainMenu() {
@@ -76,6 +76,9 @@ public class Main{
         public int getSpd(){return spd;};
         public String getSkill(){return skill;};
     }
+
+
+    
 
 
 
